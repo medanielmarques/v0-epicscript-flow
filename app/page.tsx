@@ -240,7 +240,7 @@ const getStepClasses = (status: "current" | "completed" | "pending") => {
 
 const getStepIconClasses = (status: "current" | "completed" | "pending") => {
   const baseClasses =
-    "w-8 h-8 rounded-full flex items-center justify-center text-sm";
+    "w-5 h-5 rounded-full flex items-center justify-center text-xs";
 
   switch (status) {
     case "current":
@@ -266,7 +266,7 @@ const StepItem = ({
       <div className={getStepIconClasses(status)}>
         {status === "completed" ? "✓" : step.number}
       </div>
-      <span>{step.label}</span>
+      <span className="text-xs">{step.label}</span>
     </div>
   );
 };
@@ -279,7 +279,7 @@ const StepHeader = ({
   currentStep: number;
 }) => (
   <div className="px-6 py-4 border-b flex border-border bg-card">
-    <div className="flex items-center space-x-8">
+    <div className="flex items-center space-x-4">
       {STEPS.map((step) => (
         <StepItem key={step.number} step={step} currentStep={currentStep} />
       ))}
