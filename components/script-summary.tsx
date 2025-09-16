@@ -12,7 +12,6 @@ interface ScriptData {
   duration: number;
   targetWords: number;
   creditsUsed: number;
-  keyPoints: string[];
 }
 
 interface ScriptSummaryProps {
@@ -33,7 +32,7 @@ export function ScriptSummary({
       <Card>
         <CardHeader>
           <CardTitle className="text-2xl text-center">
-            Resumo do Seu Script
+            Options Summary
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -41,7 +40,7 @@ export function ScriptSummary({
             <div className="flex items-start gap-3">
               <MessageSquare className="w-5 h-5 text-primary mt-0.5" />
               <div>
-                <h3 className="font-medium">Tópico do Vídeo</h3>
+                <h3 className="font-medium">Video Topic</h3>
                 <p className="text-sm text-muted-foreground">
                   {scriptData.topic}
                 </p>
@@ -51,7 +50,7 @@ export function ScriptSummary({
             <div className="flex items-start gap-3">
               <Target className="w-5 h-5 text-chart-2 mt-0.5" />
               <div>
-                <h3 className="font-medium">Tom</h3>
+                <h3 className="font-medium">Tone</h3>
                 <Badge variant="secondary" className="capitalize">
                   {scriptData.tone}
                 </Badge>
@@ -61,7 +60,7 @@ export function ScriptSummary({
             <div className="flex items-start gap-3">
               <Users className="w-5 h-5 text-chart-3 mt-0.5" />
               <div>
-                <h3 className="font-medium">Público-Alvo</h3>
+                <h3 className="font-medium">Audience</h3>
                 <p className="text-sm text-muted-foreground">
                   {scriptData.audience}
                 </p>
@@ -71,32 +70,11 @@ export function ScriptSummary({
             <div className="flex items-start gap-3">
               <Clock className="w-5 h-5 text-chart-1 mt-0.5" />
               <div>
-                <h3 className="font-medium">Duração</h3>
+                <h3 className="font-medium">Duration</h3>
                 <p className="text-sm text-muted-foreground">
-                  {scriptData.duration} segundos (~{scriptData.targetWords}{" "}
-                  palavras)
+                  {scriptData.duration} minutes (~{scriptData.targetWords}{" "}
+                  words)
                 </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <MessageSquare className="w-5 h-5 text-destructive mt-0.5" />
-              <div>
-                <h3 className="font-medium">Key Points</h3>
-                <div className="space-y-1 mt-1">
-                  {scriptData.keyPoints &&
-                    Array.isArray(scriptData.keyPoints) &&
-                    scriptData.keyPoints.map((point, index) => (
-                      <div key={index} className="flex items-center gap-2">
-                        <Badge variant="outline" className="text-xs">
-                          {index + 1}
-                        </Badge>
-                        <span className="text-sm text-muted-foreground">
-                          {point}
-                        </span>
-                      </div>
-                    ))}
-                </div>
               </div>
             </div>
           </div>
