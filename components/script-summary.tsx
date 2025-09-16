@@ -101,37 +101,20 @@ export function ScriptSummary({
             </div>
           </div>
 
-          <div className="border-t pt-4">
-            <div className="flex items-center justify-between p-4 bg-primary/10 rounded-lg">
-              <div className="flex items-center gap-2">
-                <CreditCard className="w-5 h-5 text-primary" />
-                <span className="font-medium">Script Cost</span>
-              </div>
-              <div className="text-right">
-                <div className="text-2xl font-bold text-primary">
-                  {scriptData.creditsUsed}
-                </div>
-                <div className="text-sm text-muted-foreground">credits</div>
-              </div>
-            </div>
-          </div>
-
           {!showConfirmation ? (
             <Button onClick={onGenerate} className="w-full" size="lg">
-              Generate Script ({scriptData.creditsUsed} credits)
+              Generate Outline ({scriptData.creditsUsed} credits)
             </Button>
           ) : (
             <div className="space-y-4">
-              <div className="p-4 bg-chart-4/20 rounded-lg border border-chart-4/30">
-                <p className="text-sm text-chart-4">
-                  Are you sure you want to generate this script?{" "}
-                  {scriptData.creditsUsed} credits will be deducted from your
-                  account.
+              <div className="p-4 bg-chart-3/20 rounded-lg border border-chart-3/30">
+                <p className="text-sm text-chart-3">
+                  Do you want proceed with the outline generation?
                 </p>
               </div>
               <div className="flex gap-3">
                 <Button onClick={onConfirm} className="flex-1" size="lg">
-                  Yes, Generate Script
+                  Yes, generate outline
                 </Button>
                 <Button
                   variant="outline"
@@ -139,7 +122,7 @@ export function ScriptSummary({
                   className="flex-1"
                   size="lg"
                 >
-                  Cancel
+                  No, go back to guided chat
                 </Button>
               </div>
             </div>

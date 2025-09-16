@@ -77,7 +77,7 @@ export function GeneratingScreen({ scriptData }: GeneratingScreenProps) {
           <div className="mx-auto mb-4 p-3 bg-primary/20 rounded-full w-fit">
             <CurrentIcon className="h-8 w-8 text-primary animate-pulse" />
           </div>
-          <CardTitle className="text-xl">Generating Your Script</CardTitle>
+          <CardTitle className="text-xl">Generating The Outline</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="text-center space-y-2">
@@ -91,7 +91,7 @@ export function GeneratingScreen({ scriptData }: GeneratingScreenProps) {
           </div>
 
           <div className="bg-muted/50 rounded-lg p-4 space-y-2">
-            <h4 className="font-medium text-sm">Script Details:</h4>
+            <h4 className="font-medium text-sm">Outline Details:</h4>
             <div className="text-xs text-muted-foreground space-y-1">
               <p>
                 <strong>Topic:</strong> {scriptData.topic}
