@@ -50,7 +50,7 @@ export function DurationGrid({ selected, onSelect }: DurationGridProps) {
             }
           >
             <CardContent className="p-2 text-center">
-              <div className="space-y-1">
+              <div className="space-y-2">
                 <div className="flex items-center justify-center">
                   <Clock className="h-3 w-3 text-primary mr-1" />
                   <span className="font-semibold text-sm">{option.label}</span>
