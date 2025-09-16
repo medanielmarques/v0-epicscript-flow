@@ -8,7 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { DurationGrid } from "@/components/duration-grid";
 import { QuickPicks } from "@/components/quick-picks";
-import { Mic, Send } from "lucide-react";
+import { Mic, ArrowUp } from "lucide-react";
 
 interface Message {
   id: string;
@@ -232,7 +232,7 @@ export function ConversationalChat({
   const isComplete = currentStep >= CHAT_FLOW.length;
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full max-w-[640px] mx-auto">
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         {messages.map((message) => (
           <div
@@ -263,7 +263,7 @@ export function ConversationalChat({
                 placeholder="Describe your video topic..."
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                className="pr-20 py-3 rounded-full border-border focus:border-primary"
+                className="pr-20 h-10 rounded-full border-border focus:border-primary"
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && inputValue.trim()) {
                     e.preventDefault();
@@ -285,7 +285,7 @@ export function ConversationalChat({
                   size="sm"
                   className="h-8 w-8 p-0 rounded-full"
                 >
-                  <Send className="h-4 w-4" />
+                  <ArrowUp className="h-4 w-4" />
                 </Button>
               </div>
             </div>
@@ -470,7 +470,7 @@ export function ConversationalChat({
                 placeholder="Ask something..."
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                className="pr-20 py-3 rounded-full border-border focus:border-primary"
+                className="pr-20 h-10 rounded-full border-border focus:border-primary"
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && inputValue.trim()) {
                     e.preventDefault();
@@ -492,7 +492,7 @@ export function ConversationalChat({
                   size="sm"
                   className="h-8 w-8 p-0 rounded-full"
                 >
-                  <Send className="h-4 w-4" />
+                  <ArrowUp className="h-4 w-4" />
                 </Button>
               </div>
             </div>
