@@ -144,87 +144,10 @@ That's everything you need to know about ${
     setScriptData(null);
   };
 
-  const StepHeader = () => (
-    <div className="px-6 py-4 border-b flex border-border bg-card">
-      <div className="flex items-center space-x-8">
-        <div
-          className={`flex items-center space-x-2 ${
-            currentStep === 1
-              ? "text-primary font-semibold"
-              : currentStep > 1
-              ? "text-chart-2"
-              : "text-muted-foreground"
-          }`}
-        >
-          <div
-            className={`w-8 h-8 rounded-full flex items-center justify-center text-sm ${
-              currentStep === 1
-                ? "bg-primary/20 text-primary"
-                : currentStep > 1
-                ? "bg-chart-2/20 text-chart-2"
-                : "bg-muted text-muted-foreground"
-            }`}
-          >
-            {currentStep > 1 ? "✓" : "1"}
-          </div>
-          <span>Guided</span>
-        </div>
-        <div
-          className={`flex items-center space-x-2 ${
-            currentStep === 2
-              ? "text-primary font-semibold"
-              : currentStep > 2
-              ? "text-chart-2"
-              : "text-muted-foreground"
-          }`}
-        >
-          <div
-            className={`w-8 h-8 rounded-full flex items-center justify-center text-sm ${
-              currentStep === 2
-                ? "bg-primary/20 text-primary"
-                : currentStep > 2
-                ? "bg-chart-2/20 text-chart-2"
-                : "bg-muted text-muted-foreground"
-            }`}
-          >
-            {currentStep > 2 ? "✓" : "2"}
-          </div>
-          <span>Outline</span>
-        </div>
-        <div
-          className={`flex items-center space-x-2 ${
-            currentStep === 3
-              ? "text-primary font-semibold"
-              : "text-muted-foreground"
-          }`}
-        >
-          <div
-            className={`w-8 h-8 rounded-full flex items-center justify-center text-sm ${
-              currentStep === 3
-                ? "bg-primary/20 text-primary"
-                : "bg-muted text-muted-foreground"
-            }`}
-          >
-            3
-          </div>
-          <span>Writing</span>
-        </div>
-      </div>
-
-      {/* Progress Bar */}
-      <div className="px-4 py-2 w-full flex flex-col items-center justify-center gap-2">
-        <p className="text-xs text-muted-foreground text-center mt-1">
-          {progress}% Complete
-        </p>
-        <Progress value={progress} className="h-1" />
-      </div>
-    </div>
-  );
-
   return (
     <div className="min-h-screen bg-background">
       <div className="flex flex-col h-screen">
-        <StepHeader />
+        <StepHeader progress={progress} currentStep={currentStep} />
 
         <div className="flex-1 flex">
           {mode === "guided" && (
@@ -289,3 +212,85 @@ That's everything you need to know about ${
     </div>
   );
 }
+
+const STEPS = [
+  { number: 1, label: "Guided" },
+  { number: 2, label: "Outline" },
+  { number: 3, label: "Writing" },
+] as const;
+
+const getStepStatus = (stepNumber: number, currentStep: number) => {
+  if (currentStep === stepNumber) return "current";
+  if (currentStep > stepNumber) return "completed";
+  return "pending";
+};
+
+const getStepClasses = (status: "current" | "completed" | "pending") => {
+  const baseClasses = "flex items-center space-x-2";
+
+  switch (status) {
+    case "current":
+      return `${baseClasses} text-primary font-semibold`;
+    case "completed":
+      return `${baseClasses} text-chart-2`;
+    default:
+      return `${baseClasses} text-muted-foreground`;
+  }
+};
+
+const getStepIconClasses = (status: "current" | "completed" | "pending") => {
+  const baseClasses =
+    "w-8 h-8 rounded-full flex items-center justify-center text-sm";
+
+  switch (status) {
+    case "current":
+      return `${baseClasses} bg-primary/20 text-primary`;
+    case "completed":
+      return `${baseClasses} bg-chart-2/20 text-chart-2`;
+    default:
+      return `${baseClasses} bg-muted text-muted-foreground`;
+  }
+};
+
+const StepItem = ({
+  step,
+  currentStep,
+}: {
+  step: (typeof STEPS)[number];
+  currentStep: number;
+}) => {
+  const status = getStepStatus(step.number, currentStep);
+
+  return (
+    <div className={getStepClasses(status)}>
+      <div className={getStepIconClasses(status)}>
+        {status === "completed" ? "✓" : step.number}
+      </div>
+      <span>{step.label}</span>
+    </div>
+  );
+};
+
+const StepHeader = ({
+  progress,
+  currentStep,
+}: {
+  progress: number;
+  currentStep: number;
+}) => (
+  <div className="px-6 py-4 border-b flex border-border bg-card">
+    <div className="flex items-center space-x-8">
+      {STEPS.map((step) => (
+        <StepItem key={step.number} step={step} currentStep={currentStep} />
+      ))}
+    </div>
+
+    {/* Progress Bar */}
+    <div className="px-4 py-2 w-full flex flex-col items-center justify-center gap-2">
+      <p className="text-xs text-muted-foreground text-center mt-1">
+        {progress}% Complete
+      </p>
+      <Progress value={progress} className="h-1" />
+    </div>
+  </div>
+);
