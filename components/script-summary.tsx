@@ -1,46 +1,55 @@
-"use client"
+"use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Clock, Users, MessageSquare, Target, CreditCard } from "lucide-react"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Clock, Users, MessageSquare, Target, CreditCard } from "lucide-react";
 
 interface ScriptData {
-  topic: string
-  tone: string
-  audience: string
-  duration: number
-  targetWords: number
-  creditsUsed: number
-  keyPoints: string[]
+  topic: string;
+  tone: string;
+  audience: string;
+  duration: number;
+  targetWords: number;
+  creditsUsed: number;
+  keyPoints: string[];
 }
 
 interface ScriptSummaryProps {
-  scriptData: ScriptData
-  onGenerate: () => void
-  onConfirm: () => void
-  showConfirmation: boolean
+  scriptData: ScriptData;
+  onGenerate: () => void;
+  onConfirm: () => void;
+  showConfirmation: boolean;
 }
 
-export function ScriptSummary({ scriptData, onGenerate, onConfirm, showConfirmation }: ScriptSummaryProps) {
+export function ScriptSummary({
+  scriptData,
+  onGenerate,
+  onConfirm,
+  showConfirmation,
+}: ScriptSummaryProps) {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle className="text-2xl text-center">Resumo do Seu Script</CardTitle>
+          <CardTitle className="text-2xl text-center">
+            Resumo do Seu Script
+          </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="grid gap-4">
             <div className="flex items-start gap-3">
-              <MessageSquare className="w-5 h-5 text-blue-500 mt-0.5" />
+              <MessageSquare className="w-5 h-5 text-primary mt-0.5" />
               <div>
                 <h3 className="font-medium">Tópico do Vídeo</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">{scriptData.topic}</p>
+                <p className="text-sm text-muted-foreground">
+                  {scriptData.topic}
+                </p>
               </div>
             </div>
 
             <div className="flex items-start gap-3">
-              <Target className="w-5 h-5 text-green-500 mt-0.5" />
+              <Target className="w-5 h-5 text-chart-2 mt-0.5" />
               <div>
                 <h3 className="font-medium">Tom</h3>
                 <Badge variant="secondary" className="capitalize">
@@ -50,25 +59,28 @@ export function ScriptSummary({ scriptData, onGenerate, onConfirm, showConfirmat
             </div>
 
             <div className="flex items-start gap-3">
-              <Users className="w-5 h-5 text-purple-500 mt-0.5" />
+              <Users className="w-5 h-5 text-chart-3 mt-0.5" />
               <div>
                 <h3 className="font-medium">Público-Alvo</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">{scriptData.audience}</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <Clock className="w-5 h-5 text-orange-500 mt-0.5" />
-              <div>
-                <h3 className="font-medium">Duração</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  {scriptData.duration} segundos (~{scriptData.targetWords} palavras)
+                <p className="text-sm text-muted-foreground">
+                  {scriptData.audience}
                 </p>
               </div>
             </div>
 
             <div className="flex items-start gap-3">
-              <MessageSquare className="w-5 h-5 text-red-500 mt-0.5" />
+              <Clock className="w-5 h-5 text-chart-1 mt-0.5" />
+              <div>
+                <h3 className="font-medium">Duração</h3>
+                <p className="text-sm text-muted-foreground">
+                  {scriptData.duration} segundos (~{scriptData.targetWords}{" "}
+                  palavras)
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
+              <MessageSquare className="w-5 h-5 text-destructive mt-0.5" />
               <div>
                 <h3 className="font-medium">Key Points</h3>
                 <div className="space-y-1 mt-1">
@@ -79,7 +91,9 @@ export function ScriptSummary({ scriptData, onGenerate, onConfirm, showConfirmat
                         <Badge variant="outline" className="text-xs">
                           {index + 1}
                         </Badge>
-                        <span className="text-sm text-gray-600 dark:text-gray-400">{point}</span>
+                        <span className="text-sm text-muted-foreground">
+                          {point}
+                        </span>
                       </div>
                     ))}
                 </div>
@@ -88,14 +102,16 @@ export function ScriptSummary({ scriptData, onGenerate, onConfirm, showConfirmat
           </div>
 
           <div className="border-t pt-4">
-            <div className="flex items-center justify-between p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+            <div className="flex items-center justify-between p-4 bg-primary/10 rounded-lg">
               <div className="flex items-center gap-2">
-                <CreditCard className="w-5 h-5 text-blue-500" />
+                <CreditCard className="w-5 h-5 text-primary" />
                 <span className="font-medium">Script Cost</span>
               </div>
               <div className="text-right">
-                <div className="text-2xl font-bold text-blue-600">{scriptData.creditsUsed}</div>
-                <div className="text-sm text-gray-500">credits</div>
+                <div className="text-2xl font-bold text-primary">
+                  {scriptData.creditsUsed}
+                </div>
+                <div className="text-sm text-muted-foreground">credits</div>
               </div>
             </div>
           </div>
@@ -106,17 +122,23 @@ export function ScriptSummary({ scriptData, onGenerate, onConfirm, showConfirmat
             </Button>
           ) : (
             <div className="space-y-4">
-              <div className="p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border border-yellow-200 dark:border-yellow-800">
-                <p className="text-sm text-yellow-800 dark:text-yellow-200">
-                  Are you sure you want to generate this script? {scriptData.creditsUsed} credits will be deducted from
-                  your account.
+              <div className="p-4 bg-chart-4/20 rounded-lg border border-chart-4/30">
+                <p className="text-sm text-chart-4">
+                  Are you sure you want to generate this script?{" "}
+                  {scriptData.creditsUsed} credits will be deducted from your
+                  account.
                 </p>
               </div>
               <div className="flex gap-3">
                 <Button onClick={onConfirm} className="flex-1" size="lg">
                   Yes, Generate Script
                 </Button>
-                <Button variant="outline" onClick={() => window.location.reload()} className="flex-1" size="lg">
+                <Button
+                  variant="outline"
+                  onClick={() => window.location.reload()}
+                  className="flex-1"
+                  size="lg"
+                >
                   Cancel
                 </Button>
               </div>
@@ -125,5 +147,5 @@ export function ScriptSummary({ scriptData, onGenerate, onConfirm, showConfirmat
         </CardContent>
       </Card>
     </div>
-  )
+  );
 }

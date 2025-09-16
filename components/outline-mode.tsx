@@ -1,78 +1,90 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Textarea } from "@/components/ui/textarea"
-import { Badge } from "@/components/ui/badge"
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
 
 interface ScriptData {
-  topic: string
-  tone: string
-  audience: string
-  duration: number
-  targetWords: number
-  creditsUsed: number
-  keyPoints: string[]
-  objective: string
+  topic: string;
+  tone: string;
+  audience: string;
+  duration: number;
+  targetWords: number;
+  creditsUsed: number;
+  keyPoints: string[];
+  objective: string;
 }
 
 interface OutlineModeProps {
-  initialOutline: string
-  scriptData: ScriptData
-  onComplete: (finalOutline: string) => void
+  initialOutline: string;
+  scriptData: ScriptData;
+  onComplete: (finalOutline: string) => void;
 }
 
-export function OutlineMode({ initialOutline, scriptData, onComplete }: OutlineModeProps) {
-  const [outline, setOutline] = useState(initialOutline)
+export function OutlineMode({
+  initialOutline,
+  scriptData,
+  onComplete,
+}: OutlineModeProps) {
+  const [outline, setOutline] = useState(initialOutline);
   const [chatMessages, setChatMessages] = useState([
     {
       type: "assistant" as const,
       content:
         "Here's your outline! Review it and make any changes you'd like. You can edit directly in the editor or ask me to make specific adjustments.",
     },
-  ])
-  const [inputMessage, setInputMessage] = useState("")
+  ]);
+  const [inputMessage, setInputMessage] = useState("");
 
   const handleSendMessage = () => {
-    if (!inputMessage.trim()) return
+    if (!inputMessage.trim()) return;
 
     setChatMessages((prev) => [
       ...prev,
       { type: "user" as const, content: inputMessage },
       {
         type: "assistant" as const,
-        content: "I'll help you adjust the outline. What specific changes would you like me to make?",
+        content:
+          "I'll help you adjust the outline. What specific changes would you like me to make?",
       },
-    ])
-    setInputMessage("")
-  }
+    ]);
+    setInputMessage("");
+  };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault()
-      handleSendMessage()
+      e.preventDefault();
+      handleSendMessage();
     }
-  }
+  };
 
   return (
     <>
       {/* Chat Section */}
-      <div className="w-1/2 border-r border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 flex flex-col">
-        <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+      <div className="w-1/2 border-r border-border bg-card flex flex-col">
+        <div className="p-4 border-b border-border">
           <h2 className="text-lg font-semibold">Outline Assistant</h2>
-          <p className="text-sm text-gray-600 dark:text-gray-400">Review and refine your outline</p>
+          <p className="text-sm text-muted-foreground">
+            Review and refine your outline
+          </p>
         </div>
 
         <div className="flex-1 overflow-auto p-4 space-y-4">
           {chatMessages.map((message, index) => (
-            <div key={index} className={`flex ${message.type === "user" ? "justify-end" : "justify-start"}`}>
+            <div
+              key={index}
+              className={`flex ${
+                message.type === "user" ? "justify-end" : "justify-start"
+              }`}
+            >
               <div
                 className={`max-w-[80%] p-3 rounded-lg ${
                   message.type === "user"
-                    ? "bg-blue-600 text-white"
-                    : "bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-100"
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-muted text-muted-foreground"
                 }`}
               >
                 {message.content}
@@ -81,8 +93,8 @@ export function OutlineMode({ initialOutline, scriptData, onComplete }: OutlineM
           ))}
         </div>
 
-        <div className="p-4 border-t border-gray-200 dark:border-gray-700">
-          <div className="flex items-center space-x-2 bg-gray-50 dark:bg-gray-700 rounded-full px-4 py-2">
+        <div className="p-4 border-t border-border">
+          <div className="flex items-center space-x-2 bg-muted rounded-full px-4 py-2">
             <input
               type="text"
               placeholder="Ask for outline adjustments..."
@@ -91,8 +103,17 @@ export function OutlineMode({ initialOutline, scriptData, onComplete }: OutlineM
               onKeyPress={handleKeyPress}
               className="flex-1 bg-transparent border-none outline-none text-sm"
             />
-            <Button size="sm" onClick={handleSendMessage} className="rounded-full h-8 w-8 p-0">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <Button
+              size="sm"
+              onClick={handleSendMessage}
+              className="rounded-full h-8 w-8 p-0"
+            >
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -106,18 +127,20 @@ export function OutlineMode({ initialOutline, scriptData, onComplete }: OutlineM
       </div>
 
       {/* Outline Editor */}
-      <div className="w-1/2 bg-white dark:bg-gray-800 flex flex-col">
-        <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+      <div className="w-1/2 bg-card flex flex-col">
+        <div className="p-4 border-b border-border">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-lg font-semibold">Script Outline</h2>
               <div className="flex items-center space-x-2 mt-1">
                 <Badge variant="secondary">{scriptData.duration} min</Badge>
-                <Badge variant="secondary">{scriptData.targetWords} words</Badge>
+                <Badge variant="secondary">
+                  {scriptData.targetWords} words
+                </Badge>
                 <Badge variant="secondary">{scriptData.tone}</Badge>
               </div>
             </div>
-            <Button onClick={() => onComplete(outline)} className="bg-blue-600 hover:bg-blue-700">
+            <Button onClick={() => onComplete(outline)}>
               Generate Full Script
             </Button>
           </div>
@@ -133,5 +156,5 @@ export function OutlineMode({ initialOutline, scriptData, onComplete }: OutlineM
         </div>
       </div>
     </>
-  )
+  );
 }

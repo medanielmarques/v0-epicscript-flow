@@ -1,28 +1,28 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Badge } from "@/components/ui/badge"
-import { DurationGrid } from "@/components/duration-grid"
-import { QuickPicks } from "@/components/quick-picks"
-import { ChevronRight, ChevronLeft } from "lucide-react"
+import { useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { DurationGrid } from "@/components/duration-grid";
+import { QuickPicks } from "@/components/quick-picks";
+import { ChevronRight, ChevronLeft } from "lucide-react";
 
 interface GuidedModeProps {
-  onComplete: (data: any) => void
-  onProgressUpdate: (progress: number) => void
+  onComplete: (data: any) => void;
+  onProgressUpdate: (progress: number) => void;
 }
 
 interface FormData {
-  topic: string
-  tone: string
-  audience: string
-  duration: number
-  targetWords: number
-  creditsUsed: number
-  keyPoints: string[]
+  topic: string;
+  tone: string;
+  audience: string;
+  duration: number;
+  targetWords: number;
+  creditsUsed: number;
+  keyPoints: string[];
 }
 
 const STEPS = [
@@ -31,10 +31,10 @@ const STEPS = [
   { id: "audience", title: "Who's your audience?", progress: 60 },
   { id: "duration", title: "Video duration", progress: 80 },
   { id: "keypoints", title: "Key points to cover", progress: 100 },
-]
+];
 
 export function GuidedMode({ onComplete, onProgressUpdate }: GuidedModeProps) {
-  const [currentStep, setCurrentStep] = useState(0)
+  const [currentStep, setCurrentStep] = useState(0);
   const [formData, setFormData] = useState<FormData>({
     topic: "",
     tone: "",
@@ -43,15 +43,15 @@ export function GuidedMode({ onComplete, onProgressUpdate }: GuidedModeProps) {
     targetWords: 0,
     creditsUsed: 0,
     keyPoints: [],
-  })
+  });
 
-  const currentStepData = STEPS[currentStep]
+  const currentStepData = STEPS[currentStep];
 
   const handleNext = () => {
     if (currentStep < STEPS.length - 1) {
-      const nextStep = currentStep + 1
-      setCurrentStep(nextStep)
-      onProgressUpdate(STEPS[nextStep].progress)
+      const nextStep = currentStep + 1;
+      setCurrentStep(nextStep);
+      onProgressUpdate(STEPS[nextStep].progress);
     } else {
       const scriptData = {
         ...formData,
@@ -62,22 +62,24 @@ export function GuidedMode({ onComplete, onProgressUpdate }: GuidedModeProps) {
           conclusion: `Strong call-to-action related to ${formData.topic}`,
         },
         generatedScript: generateScript(formData),
-      }
-      onComplete(scriptData)
+      };
+      onComplete(scriptData);
     }
-  }
+  };
 
   const handleBack = () => {
     if (currentStep > 0) {
-      const prevStep = currentStep - 1
-      setCurrentStep(prevStep)
-      onProgressUpdate(STEPS[prevStep].progress)
+      const prevStep = currentStep - 1;
+      setCurrentStep(prevStep);
+      onProgressUpdate(STEPS[prevStep].progress);
     }
-  }
+  };
 
   const generateScript = (data: FormData) => {
     return `<hook>
-${data.tone === "storytelling" ? "Once upon a time..." : "Did you know that..."} ${data.topic}
+${
+  data.tone === "storytelling" ? "Once upon a time..." : "Did you know that..."
+} ${data.topic}
 </hook>
 
 <outline>
@@ -90,31 +92,33 @@ This is exactly what ${data.audience} needs to know about ${data.topic}.
 
 <conclusion>
 Ready to take action? Start implementing these insights today!
-</conclusion>`
-  }
+</conclusion>`;
+  };
 
   const canProceed = () => {
     switch (currentStepData.id) {
       case "topic":
-        return formData.topic.trim().length > 0
+        return formData.topic.trim().length > 0;
       case "tone":
-        return formData.tone.length > 0
+        return formData.tone.length > 0;
       case "audience":
-        return formData.audience.trim().length > 0
+        return formData.audience.trim().length > 0;
       case "duration":
-        return formData.duration > 0
+        return formData.duration > 0;
       case "keypoints":
-        return formData.keyPoints.length > 0
+        return formData.keyPoints.length > 0;
       default:
-        return false
+        return false;
     }
-  }
+  };
 
   return (
     <div className="max-w-2xl mx-auto">
       <Card className="w-full">
         <CardHeader>
-          <CardTitle className="text-2xl text-center">{currentStepData.title}</CardTitle>
+          <CardTitle className="text-2xl text-center">
+            {currentStepData.title}
+          </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
           {/* Step Content */}
@@ -123,10 +127,12 @@ Ready to take action? Start implementing these insights today!
               <Textarea
                 placeholder="Describe your video topic..."
                 value={formData.topic}
-                onChange={(e) => setFormData((prev) => ({ ...prev, topic: e.target.value }))}
+                onChange={(e) =>
+                  setFormData((prev) => ({ ...prev, topic: e.target.value }))
+                }
                 className="min-h-[100px]"
               />
-              <div className="text-sm text-gray-500 dark:text-gray-400">
+              <div className="text-sm text-muted-foreground">
                 <p className="font-medium mb-2">Examples:</p>
                 <ul className="space-y-1">
                   <li>• "How to start a successful online business"</li>
@@ -149,7 +155,7 @@ Ready to take action? Start implementing these insights today!
                 selected={formData.tone}
                 onSelect={(tone) => setFormData((prev) => ({ ...prev, tone }))}
               />
-              <div className="text-sm text-gray-500 dark:text-gray-400">
+              <div className="text-sm text-muted-foreground">
                 <p className="font-medium mb-2">Tone Examples:</p>
                 <ul className="space-y-1">
                   <li>
@@ -174,9 +180,11 @@ Ready to take action? Start implementing these insights today!
               <Input
                 placeholder="Who is your target audience?"
                 value={formData.audience}
-                onChange={(e) => setFormData((prev) => ({ ...prev, audience: e.target.value }))}
+                onChange={(e) =>
+                  setFormData((prev) => ({ ...prev, audience: e.target.value }))
+                }
               />
-              <div className="text-sm text-gray-500 dark:text-gray-400">
+              <div className="text-sm text-muted-foreground">
                 <p className="font-medium mb-2">Examples:</p>
                 <ul className="space-y-1">
                   <li>• "Entrepreneurs and small business owners"</li>
@@ -214,7 +222,9 @@ Ready to take action? Start implementing these insights today!
                       onClick={() =>
                         setFormData((prev) => ({
                           ...prev,
-                          keyPoints: prev.keyPoints.filter((_, i) => i !== index),
+                          keyPoints: prev.keyPoints.filter(
+                            (_, i) => i !== index
+                          ),
                         }))
                       }
                     >
@@ -228,26 +238,28 @@ Ready to take action? Start implementing these insights today!
                   placeholder="Add a key point..."
                   onKeyPress={(e) => {
                     if (e.key === "Enter") {
-                      const input = e.target as HTMLInputElement
+                      const input = e.target as HTMLInputElement;
                       if (input.value.trim()) {
                         setFormData((prev) => ({
                           ...prev,
                           keyPoints: [...prev.keyPoints, input.value.trim()],
-                        }))
-                        input.value = ""
+                        }));
+                        input.value = "";
                       }
                     }
                   }}
                 />
                 <Button
                   onClick={() => {
-                    const input = document.querySelector('input[placeholder="Add a key point..."]') as HTMLInputElement
+                    const input = document.querySelector(
+                      'input[placeholder="Add a key point..."]'
+                    ) as HTMLInputElement;
                     if (input?.value.trim()) {
                       setFormData((prev) => ({
                         ...prev,
                         keyPoints: [...prev.keyPoints, input.value.trim()],
-                      }))
-                      input.value = ""
+                      }));
+                      input.value = "";
                     }
                   }}
                 >
@@ -259,7 +271,11 @@ Ready to take action? Start implementing these insights today!
 
           {/* Navigation */}
           <div className="flex justify-between pt-6">
-            <Button variant="outline" onClick={handleBack} disabled={currentStep === 0}>
+            <Button
+              variant="outline"
+              onClick={handleBack}
+              disabled={currentStep === 0}
+            >
               <ChevronLeft className="h-4 w-4 mr-2" />
               Back
             </Button>
@@ -271,5 +287,5 @@ Ready to take action? Start implementing these insights today!
         </CardContent>
       </Card>
     </div>
-  )
+  );
 }

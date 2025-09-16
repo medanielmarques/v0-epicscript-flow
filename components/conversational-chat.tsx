@@ -1,36 +1,36 @@
-"use client"
+"use client";
 
-import { useState, useEffect, useRef } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Card, CardContent } from "@/components/ui/card"
-import { Progress } from "@/components/ui/progress"
-import { DurationGrid } from "@/components/duration-grid"
-import { QuickPicks } from "@/components/quick-picks"
-import { Mic, Send } from "lucide-react"
+import { useState, useEffect, useRef } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Card, CardContent } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { DurationGrid } from "@/components/duration-grid";
+import { QuickPicks } from "@/components/quick-picks";
+import { Mic, Send } from "lucide-react";
 
 interface Message {
-  id: string
-  type: "bot" | "user"
-  content: string
-  timestamp: Date
+  id: string;
+  type: "bot" | "user";
+  content: string;
+  timestamp: Date;
 }
 
 interface ConversationalChatProps {
-  onComplete: (data: any) => void
-  onProgressUpdate: (progress: number) => void
+  onComplete: (data: any) => void;
+  onProgressUpdate: (progress: number) => void;
 }
 
 interface FormData {
-  topic: string
-  tone: string
-  audience: string
-  objective: string
-  duration: number
-  targetWords: number
-  creditsUsed: number
-  customQuestions: { question: string; answer: string }[]
+  topic: string;
+  tone: string;
+  audience: string;
+  objective: string;
+  duration: number;
+  targetWords: number;
+  creditsUsed: number;
+  customQuestions: { question: string; answer: string }[];
 }
 
 const generateCustomQuestions = (topic: string) => {
@@ -40,20 +40,22 @@ const generateCustomQuestions = (topic: string) => {
     `Who would benefit most from this ${topic}?`,
     `What makes your approach to ${topic} unique?`,
     `What action do you want viewers to take after watching?`,
-  ]
-  return questions.slice(0, 4) // Always 4 questions
-}
+  ];
+  return questions.slice(0, 4); // Always 4 questions
+};
 
 const CHAT_FLOW = [
   {
     id: "topic",
-    botMessage: "Hi! I'll help you create an amazing script. To start, tell me: what is your video about?",
+    botMessage:
+      "Hi! I'll help you create an amazing script. To start, tell me: what is your video about?",
     progress: 10,
     inputType: "description",
   },
   {
     id: "customQuestions",
-    botMessage: "Great! I have some specific questions about your video. Let's go through them:",
+    botMessage:
+      "Great! I have some specific questions about your video. Let's go through them:",
     progress: 50,
     inputType: "customQuestions",
   },
@@ -87,11 +89,14 @@ const CHAT_FLOW = [
     progress: 100,
     inputType: "objectiveQuickPicks",
   },
-]
+];
 
-export function ConversationalChat({ onComplete, onProgressUpdate }: ConversationalChatProps) {
-  const [messages, setMessages] = useState<Message[]>([])
-  const [currentStep, setCurrentStep] = useState(0)
+export function ConversationalChat({
+  onComplete,
+  onProgressUpdate,
+}: ConversationalChatProps) {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [currentStep, setCurrentStep] = useState(0);
   const [formData, setFormData] = useState<FormData>({
     topic: "",
     tone: "",
@@ -101,23 +106,23 @@ export function ConversationalChat({ onComplete, onProgressUpdate }: Conversatio
     targetWords: 0,
     creditsUsed: 0,
     customQuestions: [],
-  })
-  const [inputValue, setInputValue] = useState("")
-  const [customQuestions, setCustomQuestions] = useState<string[]>([])
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
-  const [showAllQuestionsMode, setShowAllQuestionsMode] = useState(false)
-  const [allQuestionsText, setAllQuestionsText] = useState("")
-  const messagesEndRef = useRef<HTMLDivElement>(null)
+  });
+  const [inputValue, setInputValue] = useState("");
+  const [customQuestions, setCustomQuestions] = useState<string[]>([]);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [showAllQuestionsMode, setShowAllQuestionsMode] = useState(false);
+  const [allQuestionsText, setAllQuestionsText] = useState("");
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (messages.length === 0) {
-      addBotMessage(CHAT_FLOW[0].botMessage)
+      addBotMessage(CHAT_FLOW[0].botMessage);
     }
-  }, [])
+  }, []);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
-  }, [messages])
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
 
   const addBotMessage = (content: string) => {
     const newMessage: Message = {
@@ -125,9 +130,9 @@ export function ConversationalChat({ onComplete, onProgressUpdate }: Conversatio
       type: "bot",
       content,
       timestamp: new Date(),
-    }
-    setMessages((prev) => [...prev, newMessage])
-  }
+    };
+    setMessages((prev) => [...prev, newMessage]);
+  };
 
   const addUserMessage = (content: string) => {
     const newMessage: Message = {
@@ -135,104 +140,112 @@ export function ConversationalChat({ onComplete, onProgressUpdate }: Conversatio
       type: "user",
       content,
       timestamp: new Date(),
-    }
-    setMessages((prev) => [...prev, newMessage])
-  }
+    };
+    setMessages((prev) => [...prev, newMessage]);
+  };
 
   const handleResponse = (value: any, displayValue?: string) => {
-    const currentStepData = CHAT_FLOW[currentStep]
+    const currentStepData = CHAT_FLOW[currentStep];
 
-    addUserMessage(displayValue || value.toString())
+    addUserMessage(displayValue || value.toString());
 
     if (currentStepData.id === "topic") {
-      const questions = generateCustomQuestions(value)
-      setCustomQuestions(questions)
-      setFormData((prev) => ({ ...prev, [currentStepData.id]: value }))
+      const questions = generateCustomQuestions(value);
+      setCustomQuestions(questions);
+      setFormData((prev) => ({ ...prev, [currentStepData.id]: value }));
     } else {
-      setFormData((prev) => ({ ...prev, [currentStepData.id]: value }))
+      setFormData((prev) => ({ ...prev, [currentStepData.id]: value }));
     }
 
-    onProgressUpdate(currentStepData.progress)
+    onProgressUpdate(currentStepData.progress);
 
     setTimeout(() => {
       if (currentStep < CHAT_FLOW.length - 1) {
-        const nextStep = currentStep + 1
-        setCurrentStep(nextStep)
-        addBotMessage(CHAT_FLOW[nextStep].botMessage)
+        const nextStep = currentStep + 1;
+        setCurrentStep(nextStep);
+        addBotMessage(CHAT_FLOW[nextStep].botMessage);
       } else {
-        addBotMessage("Perfect! Here's a summary of your choices:")
+        addBotMessage("Perfect! Here's a summary of your choices:");
         setTimeout(() => {
           const scriptData = {
             ...formData,
             [currentStepData.id]: value,
-          }
-          onComplete(scriptData)
-        }, 1000)
+          };
+          onComplete(scriptData);
+        }, 1000);
       }
-    }, 500)
+    }, 500);
 
-    setInputValue("")
-  }
+    setInputValue("");
+  };
 
   const handleCustomQuestionResponse = (answer: string) => {
-    const currentQuestion = customQuestions[currentQuestionIndex]
-    addUserMessage(answer)
+    const currentQuestion = customQuestions[currentQuestionIndex];
+    addUserMessage(answer);
 
-    const updatedQuestions = [...formData.customQuestions]
-    updatedQuestions[currentQuestionIndex] = { question: currentQuestion, answer }
-    setFormData((prev) => ({ ...prev, customQuestions: updatedQuestions }))
+    const updatedQuestions = [...formData.customQuestions];
+    updatedQuestions[currentQuestionIndex] = {
+      question: currentQuestion,
+      answer,
+    };
+    setFormData((prev) => ({ ...prev, customQuestions: updatedQuestions }));
 
     if (currentQuestionIndex < customQuestions.length - 1) {
-      setCurrentQuestionIndex((prev) => prev + 1)
+      setCurrentQuestionIndex((prev) => prev + 1);
       setTimeout(() => {
-        addBotMessage(customQuestions[currentQuestionIndex + 1])
-      }, 500)
+        addBotMessage(customQuestions[currentQuestionIndex + 1]);
+      }, 500);
     } else {
       // All questions answered, move to next step
       setTimeout(() => {
-        const nextStep = currentStep + 1
-        setCurrentStep(nextStep)
-        addBotMessage(CHAT_FLOW[nextStep].botMessage)
-        onProgressUpdate(CHAT_FLOW[nextStep].progress)
-      }, 500)
+        const nextStep = currentStep + 1;
+        setCurrentStep(nextStep);
+        addBotMessage(CHAT_FLOW[nextStep].botMessage);
+        onProgressUpdate(CHAT_FLOW[nextStep].progress);
+      }, 500);
     }
-    setInputValue("")
-  }
+    setInputValue("");
+  };
 
   const handleAllQuestionsResponse = () => {
-    const answers = allQuestionsText.split("\n").filter((line) => line.trim())
+    const answers = allQuestionsText.split("\n").filter((line) => line.trim());
     const questionsWithAnswers = customQuestions.map((question, index) => ({
       question,
       answer: answers[index] || "",
-    }))
+    }));
 
-    addUserMessage(`Answered all questions:\n${allQuestionsText}`)
-    setFormData((prev) => ({ ...prev, customQuestions: questionsWithAnswers }))
+    addUserMessage(`Answered all questions:\n${allQuestionsText}`);
+    setFormData((prev) => ({ ...prev, customQuestions: questionsWithAnswers }));
 
     setTimeout(() => {
-      const nextStep = currentStep + 1
-      setCurrentStep(nextStep)
-      addBotMessage(CHAT_FLOW[nextStep].botMessage)
-      onProgressUpdate(CHAT_FLOW[nextStep].progress)
-    }, 500)
+      const nextStep = currentStep + 1;
+      setCurrentStep(nextStep);
+      addBotMessage(CHAT_FLOW[nextStep].botMessage);
+      onProgressUpdate(CHAT_FLOW[nextStep].progress);
+    }, 500);
 
-    setAllQuestionsText("")
-    setShowAllQuestionsMode(false)
-  }
+    setAllQuestionsText("");
+    setShowAllQuestionsMode(false);
+  };
 
-  const currentStepData = CHAT_FLOW[currentStep]
-  const isComplete = currentStep >= CHAT_FLOW.length
+  const currentStepData = CHAT_FLOW[currentStep];
+  const isComplete = currentStep >= CHAT_FLOW.length;
 
   return (
     <div className="flex flex-col h-full">
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         {messages.map((message) => (
-          <div key={message.id} className={`flex gap-3 ${message.type === "user" ? "justify-end" : "justify-start"}`}>
+          <div
+            key={message.id}
+            className={`flex gap-3 ${
+              message.type === "user" ? "justify-end" : "justify-start"
+            }`}
+          >
             <div
               className={`max-w-[80%] rounded-lg p-3 ${
                 message.type === "user"
-                  ? "bg-blue-500 text-white ml-auto"
-                  : "bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100"
+                  ? "bg-primary text-primary-foreground ml-auto"
+                  : "bg-muted text-muted-foreground"
               }`}
             >
               <p className="text-sm whitespace-pre-line">{message.content}</p>
@@ -243,24 +256,28 @@ export function ConversationalChat({ onComplete, onProgressUpdate }: Conversatio
       </div>
 
       {!isComplete && (
-        <div className="border-t p-4 bg-white dark:bg-gray-900">
+        <div className="border-t p-4 bg-card">
           {currentStepData.inputType === "description" && (
             <div className="relative">
               <Input
                 placeholder="Describe your video topic..."
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                className="pr-20 py-3 rounded-full border-gray-200 focus:border-blue-500"
+                className="pr-20 py-3 rounded-full border-border focus:border-primary"
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && inputValue.trim()) {
-                    e.preventDefault()
-                    handleResponse(inputValue)
+                    e.preventDefault();
+                    handleResponse(inputValue);
                   }
                 }}
               />
               <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-2">
-                <Button variant="ghost" size="sm" className="h-8 w-8 p-0 rounded-full hover:bg-gray-100">
-                  <Mic className="h-4 w-4 text-gray-500" />
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="h-8 w-8 p-0 rounded-full hover:bg-muted"
+                >
+                  <Mic className="h-4 w-4 text-muted-foreground" />
                 </Button>
                 <Button
                   onClick={() => handleResponse(inputValue)}
@@ -279,17 +296,30 @@ export function ConversationalChat({ onComplete, onProgressUpdate }: Conversatio
               {!showAllQuestionsMode ? (
                 <>
                   <div className="flex justify-between items-center mb-4">
-                    <span className="text-sm text-gray-600">
-                      Question {currentQuestionIndex + 1} of {customQuestions.length}
+                    <span className="text-sm text-muted-foreground">
+                      Question {currentQuestionIndex + 1} of{" "}
+                      {customQuestions.length}
                     </span>
-                    <Button variant="outline" size="sm" onClick={() => setShowAllQuestionsMode(true)}>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowAllQuestionsMode(true)}
+                    >
                       Answer all at once
                     </Button>
                   </div>
-                  <Progress value={((currentQuestionIndex + 1) / customQuestions.length) * 100} className="mb-4" />
+                  <Progress
+                    value={
+                      ((currentQuestionIndex + 1) / customQuestions.length) *
+                      100
+                    }
+                    className="mb-4"
+                  />
                   <Card>
                     <CardContent className="p-4">
-                      <p className="font-medium mb-3">{customQuestions[currentQuestionIndex]}</p>
+                      <p className="font-medium mb-3">
+                        {customQuestions[currentQuestionIndex]}
+                      </p>
                       <div className="space-y-3">
                         <Textarea
                           placeholder="Type your answer..."
@@ -297,14 +327,20 @@ export function ConversationalChat({ onComplete, onProgressUpdate }: Conversatio
                           onChange={(e) => setInputValue(e.target.value)}
                           className="min-h-[80px]"
                           onKeyDown={(e) => {
-                            if (e.key === "Enter" && !e.shiftKey && inputValue.trim()) {
-                              e.preventDefault()
-                              handleCustomQuestionResponse(inputValue)
+                            if (
+                              e.key === "Enter" &&
+                              !e.shiftKey &&
+                              inputValue.trim()
+                            ) {
+                              e.preventDefault();
+                              handleCustomQuestionResponse(inputValue);
                             }
                           }}
                         />
                         <Button
-                          onClick={() => handleCustomQuestionResponse(inputValue)}
+                          onClick={() =>
+                            handleCustomQuestionResponse(inputValue)
+                          }
                           disabled={!inputValue.trim()}
                           className="w-full"
                         >
@@ -320,13 +356,20 @@ export function ConversationalChat({ onComplete, onProgressUpdate }: Conversatio
                     <div className="space-y-4">
                       <div className="flex justify-between items-center">
                         <h3 className="font-medium">Answer All Questions</h3>
-                        <Button variant="outline" size="sm" onClick={() => setShowAllQuestionsMode(false)}>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setShowAllQuestionsMode(false)}
+                        >
                           Back to guided
                         </Button>
                       </div>
                       <div className="space-y-2">
                         {customQuestions.map((question, index) => (
-                          <p key={index} className="text-sm text-gray-600">
+                          <p
+                            key={index}
+                            className="text-sm text-muted-foreground"
+                          >
                             {index + 1}. {question}
                           </p>
                         ))}
@@ -370,8 +413,8 @@ export function ConversationalChat({ onComplete, onProgressUpdate }: Conversatio
                   { label: "General Public", value: "general" },
                   { label: "Experts", value: "experts" },
                   { label: "Other", value: "other" },
-                ].find((opt) => opt.value === value)
-                handleResponse(value, option?.label)
+                ].find((opt) => opt.value === value);
+                handleResponse(value, option?.label);
               }}
             />
           )}
@@ -391,8 +434,8 @@ export function ConversationalChat({ onComplete, onProgressUpdate }: Conversatio
                   { label: "Inspire", value: "inspire" },
                   { label: "Sell", value: "sell" },
                   { label: "Entertain", value: "entertain" },
-                ].find((opt) => opt.value === value)
-                handleResponse(value, option?.label)
+                ].find((opt) => opt.value === value);
+                handleResponse(value, option?.label);
               }}
             />
           )}
@@ -406,12 +449,16 @@ export function ConversationalChat({ onComplete, onProgressUpdate }: Conversatio
                 className="min-h-[80px]"
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey && inputValue.trim()) {
-                    e.preventDefault()
-                    handleResponse(inputValue)
+                    e.preventDefault();
+                    handleResponse(inputValue);
                   }
                 }}
               />
-              <Button onClick={() => handleResponse(inputValue)} disabled={!inputValue.trim()} className="w-full">
+              <Button
+                onClick={() => handleResponse(inputValue)}
+                disabled={!inputValue.trim()}
+                className="w-full"
+              >
                 Send
               </Button>
             </div>
@@ -423,17 +470,21 @@ export function ConversationalChat({ onComplete, onProgressUpdate }: Conversatio
                 placeholder="Ask something..."
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                className="pr-20 py-3 rounded-full border-gray-200 focus:border-blue-500"
+                className="pr-20 py-3 rounded-full border-border focus:border-primary"
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && inputValue.trim()) {
-                    e.preventDefault()
-                    handleResponse(inputValue)
+                    e.preventDefault();
+                    handleResponse(inputValue);
                   }
                 }}
               />
               <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-2">
-                <Button variant="ghost" size="sm" className="h-8 w-8 p-0 rounded-full hover:bg-gray-100">
-                  <Mic className="h-4 w-4 text-gray-500" />
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="h-8 w-8 p-0 rounded-full hover:bg-muted"
+                >
+                  <Mic className="h-4 w-4 text-muted-foreground" />
                 </Button>
                 <Button
                   onClick={() => handleResponse(inputValue)}
@@ -452,8 +503,10 @@ export function ConversationalChat({ onComplete, onProgressUpdate }: Conversatio
               options={currentStepData.options || []}
               selected=""
               onSelect={(value) => {
-                const option = currentStepData.options?.find((opt) => opt.value === value)
-                handleResponse(value, option?.label)
+                const option = currentStepData.options?.find(
+                  (opt) => opt.value === value
+                );
+                handleResponse(value, option?.label);
               }}
             />
           )}
@@ -462,13 +515,21 @@ export function ConversationalChat({ onComplete, onProgressUpdate }: Conversatio
             <DurationGrid
               selected={0}
               onSelect={(duration, words, credits) => {
-                setFormData((prev) => ({ ...prev, duration, targetWords: words, creditsUsed: credits }))
-                handleResponse(duration, `${duration} seconds (${words} words, ${credits} credits)`)
+                setFormData((prev) => ({
+                  ...prev,
+                  duration,
+                  targetWords: words,
+                  creditsUsed: credits,
+                }));
+                handleResponse(
+                  duration,
+                  `${duration} seconds (${words} words, ${credits} credits)`
+                );
               }}
             />
           )}
         </div>
       )}
     </div>
-  )
+  );
 }
