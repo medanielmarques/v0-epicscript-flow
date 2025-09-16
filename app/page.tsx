@@ -278,7 +278,7 @@ const StepHeader = ({
   progress: number;
   currentStep: number;
 }) => (
-  <div className="px-6 py-4 border-b border-border bg-card">
+  <div className="px-6 py-4 border-b border-border/30 sticky top-0 bg-card">
     <div className="flex items-center justify-between">
       {/* Steps na esquerda */}
       <div className="flex items-center space-x-4">
