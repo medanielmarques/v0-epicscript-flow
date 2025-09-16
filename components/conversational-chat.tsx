@@ -524,7 +524,7 @@ export function ConversationalChat({
                 }));
                 handleResponse(
                   duration,
-                  `${duration} seconds (${words} words, ${credits} credits)`
+                  `${duration} minutes (${words} words, ${credits} credits)`
                 );
               }}
             />

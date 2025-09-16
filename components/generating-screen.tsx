@@ -100,7 +100,7 @@ export function GeneratingScreen({ scriptData }: GeneratingScreenProps) {
                 <strong>Tone:</strong> {scriptData.tone}
               </p>
               <p>
-                <strong>Duration:</strong> {scriptData.duration} seconds
+                <strong>Duration:</strong> {scriptData.duration} minutes
               </p>
               <p>
                 <strong>Target Words:</strong> {scriptData.targetWords}

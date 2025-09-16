@@ -111,7 +111,7 @@ export function UserChoicesSidebar({
     {
       id: "duration",
       title: "Duration",
-      value: `${scriptData.duration} seconds (${scriptData.targetWords} words, ${scriptData.creditsUsed} credits)`,
+      value: `${scriptData.duration} minutes (${scriptData.targetWords} words, ${scriptData.creditsUsed} credits)`,
       renderEdit: () => (
         <DurationGrid
           selected={tempValues.duration || scriptData.duration}
