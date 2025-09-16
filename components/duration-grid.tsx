@@ -10,17 +10,16 @@ interface DurationOption {
   label: string;
 }
 
-const DURATION_OPTIONS: DurationOption[] = [
-  { duration: 30, words: 80, credits: 1, label: "30 sec" },
-  { duration: 60, words: 160, credits: 2, label: "1 min" },
-  { duration: 90, words: 240, credits: 3, label: "1.5 min" },
-  { duration: 120, words: 320, credits: 4, label: "2 min" },
-  { duration: 180, words: 480, credits: 6, label: "3 min" },
-  { duration: 300, words: 800, credits: 10, label: "5 min" },
-  { duration: 600, words: 1600, credits: 20, label: "10 min" },
-  { duration: 900, words: 2400, credits: 30, label: "15 min" },
-  { duration: 1200, words: 3200, credits: 40, label: "20 min" },
-];
+const WORDS_PER_MINUTE = 160;
+const TOTAL_CREDITS = (duration: number) => (duration <= 30 ? 1 : 2);
+const DURATIONS = [5, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60];
+
+const DURATION_OPTIONS: DurationOption[] = DURATIONS.map((duration) => ({
+  duration,
+  words: duration * WORDS_PER_MINUTE,
+  credits: TOTAL_CREDITS(duration),
+  label: `${duration} minutes`,
+}));
 
 interface DurationGridProps {
   selected: number;
@@ -30,11 +29,18 @@ interface DurationGridProps {
 export function DurationGrid({ selected, onSelect }: DurationGridProps) {
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-3 gap-2">
+      <div className="bg-primary/10 p-2 rounded-lg">
+        <div className="flex items-center gap-2 text-xs text-primary">
+          <div className="h-1.5 w-1.5 bg-primary rounded-full" />
+          <span className="font-medium">Based on ~160 words per minute</span>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-4 gap-2">
         {DURATION_OPTIONS.map((option) => (
           <Card
             key={option.duration}
-            className={`cursor-pointer transition-all hover:shadow-md ${
+            className={`cursor-pointer transition-all py-4 hover:shadow-md ${
               selected === option.duration
                 ? "ring-2 ring-primary bg-primary/10"
                 : "hover:bg-muted/50"
@@ -63,13 +69,6 @@ export function DurationGrid({ selected, onSelect }: DurationGridProps) {
             </CardContent>
           </Card>
         ))}
-      </div>
-
-      <div className="bg-primary/10 p-2 rounded-lg">
-        <div className="flex items-center gap-2 text-xs text-primary">
-          <div className="h-1.5 w-1.5 bg-primary rounded-full" />
-          <span className="font-medium">Based on ~160 words per minute</span>
-        </div>
       </div>
     </div>
   );
