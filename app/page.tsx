@@ -290,8 +290,8 @@ const StepHeader = ({
       {/* Progress Section na direita */}
       <div className="flex items-center gap-4">
         {/* Progress Info */}
-        <div className="flex flex-col items-end gap-1">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-col items-center gap-1">
+          <div className="flex items-center gap-4">
             <span className="text-xs font-medium text-foreground">
               {progress}% Complete
             </span>
@@ -304,7 +304,7 @@ const StepHeader = ({
           </div>
 
           {/* Progress Bar Container */}
-          <div className="flex items-center gap-2 w-48">
+          <div className="flex items-center gap-2 w-44">
             <Progress value={progress} className="h-2 flex-1" />
           </div>
         </div>
