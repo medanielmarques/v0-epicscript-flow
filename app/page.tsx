@@ -278,19 +278,37 @@ const StepHeader = ({
   progress: number;
   currentStep: number;
 }) => (
-  <div className="px-6 py-4 border-b flex border-border bg-card">
-    <div className="flex items-center space-x-4">
-      {STEPS.map((step) => (
-        <StepItem key={step.number} step={step} currentStep={currentStep} />
-      ))}
-    </div>
+  <div className="px-6 py-4 border-b border-border bg-card">
+    <div className="flex items-center justify-between">
+      {/* Steps na esquerda */}
+      <div className="flex items-center space-x-4">
+        {STEPS.map((step) => (
+          <StepItem key={step.number} step={step} currentStep={currentStep} />
+        ))}
+      </div>
 
-    {/* Progress Bar */}
-    <div className="px-4 py-2 w-full flex flex-col items-center justify-center gap-2">
-      <p className="text-xs text-muted-foreground text-center mt-1">
-        {progress}% Complete
-      </p>
-      <Progress value={progress} className="h-1" />
+      {/* Progress Section na direita */}
+      <div className="flex items-center gap-4">
+        {/* Progress Info */}
+        <div className="flex flex-col items-end gap-1">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-medium text-foreground">
+              {progress}% Complete
+            </span>
+            <div className="flex items-center gap-1">
+              <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+              <span className="text-xs text-muted-foreground">
+                Step {currentStep} of {STEPS.length}
+              </span>
+            </div>
+          </div>
+
+          {/* Progress Bar Container */}
+          <div className="flex items-center gap-2 w-48">
+            <Progress value={progress} className="h-2 flex-1" />
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 );
