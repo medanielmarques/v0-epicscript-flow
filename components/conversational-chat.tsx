@@ -80,7 +80,6 @@ const CHAT_FLOW = [
       { label: "Formal", value: "formal" },
       { label: "Casual", value: "casual" },
       { label: "Storytelling", value: "storytelling" },
-      { label: "Other", value: "other" },
     ],
   },
   {
@@ -403,7 +402,6 @@ export function ConversationalChat({
                 { label: "Students", value: "students" },
                 { label: "General Public", value: "general" },
                 { label: "Experts", value: "experts" },
-                { label: "Other", value: "other" },
               ]}
               selected=""
               onSelect={(value) => {
@@ -413,7 +411,6 @@ export function ConversationalChat({
                   { label: "Students", value: "students" },
                   { label: "General Public", value: "general" },
                   { label: "Experts", value: "experts" },
-                  { label: "Other", value: "other" },
                 ].find((opt) => opt.value === value);
                 handleResponse(value, option?.label);
               }}
@@ -465,6 +462,19 @@ export function ConversationalChat({
             </div>
           )}
 
+          {currentStepData.inputType === "quickpicks" && (
+            <QuickPicks
+              options={currentStepData.options || []}
+              selected=""
+              onSelect={(value) => {
+                const option = currentStepData.options?.find(
+                  (opt) => opt.value === value
+                );
+                handleResponse(value, option?.label);
+              }}
+            />
+          )}
+
           {currentStepData.inputType === "input" && (
             <div className="relative">
               <Input
@@ -497,19 +507,6 @@ export function ConversationalChat({
                 </Button>
               </div>
             </div>
-          )}
-
-          {currentStepData.inputType === "quickpicks" && (
-            <QuickPicks
-              options={currentStepData.options || []}
-              selected=""
-              onSelect={(value) => {
-                const option = currentStepData.options?.find(
-                  (opt) => opt.value === value
-                );
-                handleResponse(value, option?.label);
-              }}
-            />
           )}
 
           {currentStepData.inputType === "duration" && (
