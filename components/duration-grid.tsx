@@ -58,11 +58,14 @@ export function DurationGrid({ selected, onSelect }: DurationGridProps) {
                 <div className="text-xs text-muted-foreground space-y-0.5">
                   <div className="flex items-center justify-center">
                     <FileText className="h-2.5 w-2.5 mr-1" />
-                    <span>~{option.words}w</span>
+                    <span>{option.words} words</span>
                   </div>
                   <div className="flex items-center justify-center">
                     <Coins className="h-2.5 w-2.5 mr-1" />
-                    <span>{option.credits}c</span>
+                    <span>
+                      {option.credits}{" "}
+                      {option.credits > 1 ? "credits" : "credit"}
+                    </span>
                   </div>
                 </div>
               </div>
