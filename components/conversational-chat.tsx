@@ -256,14 +256,15 @@ export function ConversationalChat({
       </div>
 
       {!isComplete && (
-        <div className="border-t p-4 bg-card">
+        <div className="p-4">
           {currentStepData.inputType === "description" && (
             <div className="relative">
               <Input
+                name="topic"
                 placeholder="Describe your video topic..."
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                className="pr-20 h-10 rounded-full border-border focus:border-primary"
+                className="h-14 px-6 rounded-full border-input/40 bg-secondary"
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && inputValue.trim()) {
                     e.preventDefault();
