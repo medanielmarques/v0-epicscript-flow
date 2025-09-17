@@ -345,55 +345,60 @@ export function ConversationalChat({
                           disabled={!inputValue.trim()}
                           className="w-full"
                         >
-                          Next Question
+                          {currentQuestionIndex === customQuestions.length - 1
+                            ? "Submit"
+                            : "Next Question"}
                         </Button>
                       </div>
                     </CardContent>
                   </Card>
                 </>
               ) : (
-                <Card>
-                  <CardContent className="p-4">
-                    <div className="space-y-4">
-                      <div className="flex justify-between items-center">
-                        <h3 className="font-medium">Answer All Questions</h3>
+                <>
+                  <div className="flex justify-between items-center mb-4">
+                    <h3 className="font-medium">Answer All Questions</h3>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowAllQuestionsMode(false)}
+                    >
+                      Back to guided
+                    </Button>
+                  </div>
+                  <Progress value={100} className="mb-4" />
+                  <Card>
+                    <CardContent className="p-4">
+                      <div className="space-y-4">
+                        <div className="space-y-4">
+                          {customQuestions.map((question, index) => (
+                            <>
+                              <p
+                                key={index}
+                                className="text-sm text-muted-foreground"
+                              >
+                                {index + 1}. {question}
+                              </p>
+                              {index !== 3 && <Separator />}
+                            </>
+                          ))}
+                        </div>
+                        <Textarea
+                          placeholder="Answer each question on a new line..."
+                          value={allQuestionsText}
+                          onChange={(e) => setAllQuestionsText(e.target.value)}
+                          className="min-h-[120px]"
+                        />
                         <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => setShowAllQuestionsMode(false)}
+                          onClick={handleAllQuestionsResponse}
+                          disabled={!allQuestionsText.trim()}
+                          className="w-full"
                         >
-                          Back to guided
+                          Submit All Answers
                         </Button>
                       </div>
-                      <div className="space-y-4">
-                        {customQuestions.map((question, index) => (
-                          <>
-                            <p
-                              key={index}
-                              className="text-sm text-muted-foreground"
-                            >
-                              {index + 1}. {question}
-                            </p>
-                            {index !== 3 && <Separator />}
-                          </>
-                        ))}
-                      </div>
-                      <Textarea
-                        placeholder="Answer each question on a new line..."
-                        value={allQuestionsText}
-                        onChange={(e) => setAllQuestionsText(e.target.value)}
-                        className="min-h-[120px]"
-                      />
-                      <Button
-                        onClick={handleAllQuestionsResponse}
-                        disabled={!allQuestionsText.trim()}
-                        className="w-full"
-                      >
-                        Submit All Answers
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
+                    </CardContent>
+                  </Card>
+                </>
               )}
             </div>
           )}
