@@ -9,6 +9,7 @@ import { Progress } from "@/components/ui/progress";
 import { DurationGrid } from "@/components/duration-grid";
 import { QuickPicks } from "@/components/quick-picks";
 import { Mic, ArrowUp } from "lucide-react";
+import { Separator } from "@/components/ui/separator";
 
 interface Message {
   id: string;
@@ -36,10 +37,10 @@ interface FormData {
 const generateCustomQuestions = (topic: string) => {
   // Simulate AI-generated questions based on topic
   const questions = [
-    `What specific problem does your ${topic} solve?`,
-    `Who would benefit most from this ${topic}?`,
-    `What makes your approach to ${topic} unique?`,
-    `What action do you want viewers to take after watching?`,
+    `What specific problem or challenge in the One Piece world are you planning to address in your script, and how do you think this issue affects the characters or the overall storyline that viewers should understand?`,
+    `Who would benefit most from watching your One Piece content - are you targeting longtime fans who know every detail, newcomers just starting their journey, or perhaps viewers who dropped off at some point and want to get back into the series?`,
+    `What makes your approach to discussing One Piece unique compared to other content creators - do you have a particular analytical style, focus on specific themes, or bring a fresh perspective that sets your content apart from the rest?`,
+    `What specific action do you want viewers to take after watching your video - should they subscribe for more One Piece content, check out a particular arc, engage in discussion about theories, or perhaps start reading the manga if they haven't already?`,
   ];
   return questions.slice(0, 4); // Always 4 questions
 };
@@ -231,7 +232,7 @@ export function ConversationalChat({
   const isComplete = currentStep >= CHAT_FLOW.length;
 
   return (
-    <div className="flex flex-col h-full max-w-[640px] mx-auto">
+    <div className="flex flex-col h-full max-w-4xl mx-auto">
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         {messages.map((message) => (
           <div
@@ -364,14 +365,17 @@ export function ConversationalChat({
                           Back to guided
                         </Button>
                       </div>
-                      <div className="space-y-2">
+                      <div className="space-y-4">
                         {customQuestions.map((question, index) => (
-                          <p
-                            key={index}
-                            className="text-sm text-muted-foreground"
-                          >
-                            {index + 1}. {question}
-                          </p>
+                          <>
+                            <p
+                              key={index}
+                              className="text-sm text-muted-foreground"
+                            >
+                              {index + 1}. {question}
+                            </p>
+                            {index !== 3 && <Separator />}
+                          </>
                         ))}
                       </div>
                       <Textarea
