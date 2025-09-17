@@ -40,13 +40,13 @@ export function QuickPicks({
   return (
     <div className="space-y-4">
       {isCollapsed ? (
-        <div className="flex items-center justify-center">
+        <div className="flex items-center justify-end">
           <Button
             variant="outline"
             onClick={() => setIsCollapsed(false)}
             className="flex items-center gap-2"
           >
-            <ChevronRight className="h-4 w-4" />
+            <ChevronLeft className="h-4 w-4" />
             Quick Picks
           </Button>
         </div>
@@ -70,7 +70,7 @@ export function QuickPicks({
             onClick={() => setIsCollapsed(true)}
             className="ml-2 flex-shrink-0"
           >
-            <ChevronLeft className="h-4 w-4" />
+            <ChevronRight className="h-4 w-4" />
           </Button>
         </div>
       )}
