@@ -91,6 +91,11 @@ export function UserChoicesSidebar({
           ]}
           selected={tempValues.tone || ""}
           onSelect={(tone) => setTempValues({ ...tempValues, tone })}
+          showChat={true}
+          onChatSubmit={(message) =>
+            setTempValues({ ...tempValues, tone: message })
+          }
+          chatPlaceholder="Or describe your preferred tone..."
         />
       ),
     },

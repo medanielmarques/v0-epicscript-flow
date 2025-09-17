@@ -423,6 +423,9 @@ export function ConversationalChat({
                 ].find((opt) => opt.value === value);
                 handleResponse(value, option?.label);
               }}
+              showChat={true}
+              onChatSubmit={(message) => handleResponse(message)}
+              chatPlaceholder="Or describe your target audience..."
             />
           )}
 
@@ -444,6 +447,9 @@ export function ConversationalChat({
                 ].find((opt) => opt.value === value);
                 handleResponse(value, option?.label);
               }}
+              showChat={true}
+              onChatSubmit={(message) => handleResponse(message)}
+              chatPlaceholder="Or describe your video's main objective..."
             />
           )}
 
@@ -481,6 +487,9 @@ export function ConversationalChat({
                 );
                 handleResponse(value, option?.label);
               }}
+              showChat={true}
+              onChatSubmit={(message) => handleResponse(message)}
+              chatPlaceholder="Or type your preferred tone..."
             />
           )}
 

@@ -154,6 +154,11 @@ Ready to take action? Start implementing these insights today!
                 ]}
                 selected={formData.tone}
                 onSelect={(tone) => setFormData((prev) => ({ ...prev, tone }))}
+                showChat={true}
+                onChatSubmit={(message) =>
+                  setFormData((prev) => ({ ...prev, tone: message }))
+                }
+                chatPlaceholder="Or describe your preferred tone..."
               />
               <div className="text-sm text-muted-foreground">
                 <p className="font-medium mb-2">Tone Examples:</p>
